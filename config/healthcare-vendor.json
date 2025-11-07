@@ -1,0 +1,714 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "name": "MediVue AI - Healthcare AI Investment Intelligence",
+    "description": "Platform for analyzing ROI of AI implementations in healthcare operations",
+    "useCase": "healthcare-vendor-operations",
+    "author": "AI-Accelerators",
+    "lastUpdated": "2025-11-05",
+    "currency": "USD",
+    "decimalPlaces": 2,
+    "thousandsSeparator": true
+  },
+  "branding": {
+    "appName": "HealthROI Pro",
+    "tagline": "Healthcare AI Investment Intelligence Platform",
+    "description": "Professional ROI analysis for healthcare AI implementations",
+    "logo": "🧮",
+    "favicon": "🧮",
+    "primaryColor": "#1e40af",
+    "secondaryColor": "#059669",
+    "accentColors": {
+      "success": "#10b981",
+      "warning": "#f59e0b",
+      "error": "#ef4444",
+      "info": "#3b82f6"
+    },
+    "theme": "professional-blue-emerald",
+    "headerStyle": "dark-gradient",
+    "headerBackground": "from-slate-900 to-blue-900",
+    "logoBackgroundGradient": "from-blue-400 to-emerald-400"
+  },
+  "sections": [
+    {
+      "id": "vendor-info",
+      "title": "Vendor Information",
+      "icon": "🏢",
+      "description": "Define your organization's current fax processing operations",
+      "order": 1,
+      "layout": "3-column-grid",
+      "collapsible": false,
+      "cssClass": "vendor-section",
+      "parameters": [
+        {
+          "id": "monthly_fax_volume",
+          "name": "Monthly Fax Volume",
+          "type": "number",
+          "inputType": "slider",
+          "min": 100,
+          "max": 100000,
+          "step": 100,
+          "default": 3500,
+          "unit": "faxes/month",
+          "label": "Monthly Fax Volume",
+          "description": "Average number of faxes processed monthly",
+          "validation": {
+            "type": "number",
+            "min": 100,
+            "max": 100000,
+            "required": true,
+            "customValidator": null
+          },
+          "display": {
+            "format": "number",
+            "badge": "blue-badge",
+            "tooltip": "Total faxes your vendor processes each month"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "annual_growth_rate",
+          "name": "Annual Growth Rate",
+          "type": "number",
+          "inputType": "slider",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 10,
+          "unit": "%",
+          "label": "Annual Growth Rate",
+          "description": "Expected yearly growth in fax volume",
+          "validation": {
+            "type": "number",
+            "min": 0,
+            "max": 50,
+            "required": true
+          },
+          "display": {
+            "format": "percentage",
+            "badge": "emerald-badge"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "number_of_staff",
+          "name": "Staff Processing Faxes",
+          "type": "number",
+          "inputType": "slider",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "default": 4,
+          "unit": "FTE",
+          "label": "Staff Processing Faxes",
+          "description": "Full-time equivalents dedicated to fax processing",
+          "validation": {
+            "type": "number",
+            "min": 1,
+            "max": 100,
+            "required": true
+          },
+          "display": {
+            "format": "number",
+            "badge": "blue-badge"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "annual_salary_per_staff",
+          "name": "Annual Salary per Staff",
+          "type": "currency",
+          "inputType": "slider",
+          "min": 25000,
+          "max": 150000,
+          "step": 1000,
+          "default": 60000,
+          "unit": "$/year",
+          "label": "Annual Salary per Staff",
+          "description": "Average annual salary per fax processing staff member",
+          "validation": {
+            "type": "currency",
+            "min": 25000,
+            "max": 150000,
+            "required": true
+          },
+          "display": {
+            "format": "currency",
+            "badge": "emerald-badge"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "processing_time_minutes",
+          "name": "Processing Time per Fax",
+          "type": "number",
+          "inputType": "slider",
+          "min": 3,
+          "max": 30,
+          "step": 1,
+          "default": 12,
+          "unit": "minutes",
+          "label": "Processing Time per Fax",
+          "description": "Average time to manually process one fax",
+          "validation": {
+            "type": "number",
+            "min": 3,
+            "max": 30,
+            "required": true
+          },
+          "display": {
+            "format": "number",
+            "badge": "blue-badge"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "error_rate",
+          "name": "Current Error Rate",
+          "type": "number",
+          "inputType": "slider",
+          "min": 0,
+          "max": 20,
+          "step": 0.5,
+          "default": 5,
+          "unit": "%",
+          "label": "Current Error Rate",
+          "description": "Percentage of faxes with data entry errors",
+          "validation": {
+            "type": "number",
+            "min": 0,
+            "max": 20,
+            "required": true
+          },
+          "display": {
+            "format": "percentage",
+            "badge": "error-badge"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "cost_per_error",
+          "name": "Cost to Fix One Error",
+          "type": "currency",
+          "inputType": "slider",
+          "min": 20,
+          "max": 500,
+          "step": 5,
+          "default": 50,
+          "unit": "$/error",
+          "label": "Cost to Fix One Error",
+          "description": "Cost incurred per processing error (labor, compliance, rework)",
+          "validation": {
+            "type": "currency",
+            "min": 20,
+            "max": 500,
+            "required": true
+          },
+          "display": {
+            "format": "currency",
+            "badge": "emerald-badge"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "compliance_risk_annual",
+          "name": "Annual Compliance Risk",
+          "type": "currency",
+          "inputType": "slider",
+          "min": 0,
+          "max": 100000,
+          "step": 1000,
+          "default": 15000,
+          "unit": "$/year",
+          "label": "Annual Compliance Risk",
+          "description": "Estimated annual cost of compliance issues from errors",
+          "validation": {
+            "type": "currency",
+            "min": 0,
+            "max": 100000,
+            "required": true
+          },
+          "display": {
+            "format": "currency",
+            "badge": "purple-badge"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "backlog_hours_weekly",
+          "name": "Weekly Backlog Hours",
+          "type": "number",
+          "inputType": "slider",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "default": 16,
+          "unit": "hours/week",
+          "label": "Weekly Backlog Hours",
+          "description": "Hours spent weekly on backlog processing",
+          "validation": {
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "required": false
+          },
+          "display": {
+            "format": "number",
+            "badge": "orange-badge"
+          },
+          "dependencies": []
+        }
+      ]
+    },
+    {
+      "id": "ai-development",
+      "title": "AI Development Investment",
+      "icon": "🤖",
+      "description": "Define AI implementation costs and timeline",
+      "order": 2,
+      "layout": "3-column-grid",
+      "collapsible": true,
+      "cssClass": "ai-development-section",
+      "parameters": [
+        {
+          "id": "development_months",
+          "name": "Development Timeline",
+          "type": "number",
+          "inputType": "slider",
+          "min": 3,
+          "max": 18,
+          "step": 1,
+          "default": 6,
+          "unit": "months",
+          "label": "Development Timeline",
+          "description": "Expected time to develop and deploy AI solution",
+          "validation": {
+            "type": "number",
+            "min": 3,
+            "max": 18,
+            "required": true
+          },
+          "display": {
+            "format": "number",
+            "badge": "blue-badge"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "team_size",
+          "name": "Development Team Size",
+          "type": "number",
+          "inputType": "slider",
+          "min": 2,
+          "max": 15,
+          "step": 1,
+          "default": 5,
+          "unit": "people",
+          "label": "Development Team Size",
+          "description": "Number of engineers and data scientists",
+          "validation": {
+            "type": "number",
+            "min": 2,
+            "max": 15,
+            "required": true
+          },
+          "display": {
+            "format": "number",
+            "badge": "blue-badge"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "monthly_cost_per_resource",
+          "name": "Monthly Cost per Resource",
+          "type": "currency",
+          "inputType": "slider",
+          "min": 5000,
+          "max": 25000,
+          "step": 500,
+          "default": 12000,
+          "unit": "$/month",
+          "label": "Monthly Cost per Resource",
+          "description": "Average salary + benefits per developer",
+          "validation": {
+            "type": "currency",
+            "min": 5000,
+            "max": 25000,
+            "required": true
+          },
+          "display": {
+            "format": "currency",
+            "badge": "emerald-badge"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "training_data_cost",
+          "name": "Training Data Cost",
+          "type": "currency",
+          "inputType": "slider",
+          "min": 20000,
+          "max": 500000,
+          "step": 5000,
+          "default": 80000,
+          "unit": "$",
+          "label": "Training Data Cost",
+          "description": "Cost to prepare and label training datasets",
+          "validation": {
+            "type": "currency",
+            "min": 20000,
+            "max": 500000,
+            "required": true
+          },
+          "display": {
+            "format": "currency",
+            "badge": "orange-badge"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "infrastructure_training_cost",
+          "name": "Infrastructure & Training",
+          "type": "currency",
+          "inputType": "slider",
+          "min": 10000,
+          "max": 200000,
+          "step": 5000,
+          "default": 25000,
+          "unit": "$",
+          "label": "Infrastructure & Training Cost",
+          "description": "Cloud compute, hardware, and staff training",
+          "validation": {
+            "type": "currency",
+            "min": 10000,
+            "max": 200000,
+            "required": true
+          },
+          "display": {
+            "format": "currency",
+            "badge": "error-badge"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "tools_licenses_cost",
+          "name": "Tools & Licenses",
+          "type": "currency",
+          "inputType": "slider",
+          "min": 5000,
+          "max": 100000,
+          "step": 1000,
+          "default": 15000,
+          "unit": "$",
+          "label": "Tools & Licenses Cost",
+          "description": "TensorFlow, PyTorch, cloud credits, IDE licenses",
+          "validation": {
+            "type": "currency",
+            "min": 5000,
+            "max": 100000,
+            "required": true
+          },
+          "display": {
+            "format": "currency",
+            "badge": "purple-badge"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "cost_per_fax_op",
+          "name": "Operating Cost per Fax",
+          "type": "currency",
+          "inputType": "slider",
+          "min": 0.25,
+          "max": 3.0,
+          "step": 0.05,
+          "default": 0.80,
+          "unit": "$/fax",
+          "label": "Operating Cost per Fax",
+          "description": "Cost to operate and process one fax with AI",
+          "validation": {
+            "type": "currency",
+            "min": 0.25,
+            "max": 3.0,
+            "required": true
+          },
+          "display": {
+            "format": "currency",
+            "badge": "blue-badge"
+          },
+          "dependencies": []
+        },
+        {
+          "id": "annual_fixed_costs",
+          "name": "Annual Fixed Costs",
+          "type": "currency",
+          "inputType": "slider",
+          "min": 50000,
+          "max": 500000,
+          "step": 10000,
+          "default": 120000,
+          "unit": "$/year",
+          "label": "Annual Fixed Costs",
+          "description": "2-3 years post-launch support and maintenance",
+          "validation": {
+            "type": "currency",
+            "min": 50000,
+            "max": 500000,
+            "required": true
+          },
+          "display": {
+            "format": "currency",
+            "badge": "emerald-badge"
+          },
+          "dependencies": []
+        }
+      ]
+    },
+    {
+      "id": "results-display",
+      "title": "Results & Analytics",
+      "icon": "📊",
+      "description": "Display calculated ROI metrics and analysis",
+      "order": 3,
+      "layout": "results-grid",
+      "collapsible": false,
+      "cssClass": "results-section",
+      "cards": [
+        {
+          "id": "hero-total-savings",
+          "title": "5-Year Total Savings",
+          "icon": "💰",
+          "metric": "total_5yr_net_benefit",
+          "format": "currency",
+          "color": "emerald",
+          "description": "Total net benefit across 5 years"
+        },
+        {
+          "id": "hero-break-even-month",
+          "title": "Break-Even Analysis",
+          "icon": "📈",
+          "metric": "break_even_month",
+          "format": "number",
+          "suffix": " months",
+          "color": "blue",
+          "description": "Months to recover initial investment"
+        },
+        {
+          "id": "hero-break-even-year",
+          "title": "Break-Even Year",
+          "icon": "⏱️",
+          "metric": "break_even_year",
+          "format": "number",
+          "suffix": " Year",
+          "color": "purple",
+          "description": "Which year break-even occurs"
+        },
+        {
+          "id": "hero-fte-freed",
+          "title": "Staff Freed",
+          "icon": "👥",
+          "metric": "fte_freed_year3",
+          "format": "decimal",
+          "suffix": " FTE",
+          "color": "indigo",
+          "description": "Full-time staff freed by Year 3"
+        }
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "id": "annual_fax_volume",
+      "name": "Annual Fax Volume",
+      "description": "Total annual fax volume from monthly baseline",
+      "formula": "monthly_fax_volume * 12",
+      "type": "derived",
+      "dependencies": ["monthly_fax_volume"],
+      "category": "current-state"
+    },
+    {
+      "id": "faxes_processed_by_ai",
+      "name": "Faxes Processed by AI",
+      "description": "Annual faxes handled by AI based on adoption rate",
+      "formula": "annual_fax_volume * adoption_rate",
+      "type": "derived",
+      "dependencies": ["annual_fax_volume", "adoption_rate"],
+      "yearSpecific": true,
+      "category": "volume"
+    },
+    {
+      "id": "labor_savings",
+      "name": "Labor Savings",
+      "description": "Annual labor cost savings from automation",
+      "formula": "(((faxes_processed_by_ai * processing_time_minutes) / 60) - ((faxes_processed_by_ai * (1 - ai_accuracy) * human_review_time_minutes) / 60)) / 2080 * annual_salary_per_staff",
+      "type": "derived",
+      "dependencies": ["faxes_processed_by_ai", "processing_time_minutes", "ai_accuracy", "human_review_time_minutes", "annual_salary_per_staff"],
+      "yearSpecific": true,
+      "category": "savings"
+    },
+    {
+      "id": "error_savings",
+      "name": "Error Savings",
+      "description": "Savings from reduced processing errors",
+      "formula": "((faxes_processed_by_ai * (error_rate / 100)) - (faxes_processed_by_ai * (1 - ai_accuracy))) * cost_per_error",
+      "type": "derived",
+      "dependencies": ["faxes_processed_by_ai", "error_rate", "ai_accuracy", "cost_per_error"],
+      "yearSpecific": true,
+      "category": "savings"
+    },
+    {
+      "id": "compliance_savings",
+      "name": "Compliance Savings",
+      "description": "Risk mitigation from improved accuracy",
+      "formula": "compliance_risk_annual * compliance_risk_reduction",
+      "type": "derived",
+      "dependencies": ["compliance_risk_annual", "compliance_risk_reduction"],
+      "yearSpecific": true,
+      "category": "savings"
+    },
+    {
+      "id": "gross_savings",
+      "name": "Gross Savings",
+      "description": "Total savings before costs",
+      "formula": "labor_savings + error_savings + compliance_savings",
+      "type": "derived",
+      "dependencies": ["labor_savings", "error_savings", "compliance_savings"],
+      "yearSpecific": true,
+      "category": "savings"
+    },
+    {
+      "id": "operating_costs",
+      "name": "Operating Costs",
+      "description": "AI processing costs",
+      "formula": "faxes_processed_by_ai * cost_per_fax_op",
+      "type": "derived",
+      "dependencies": ["faxes_processed_by_ai", "cost_per_fax_op"],
+      "yearSpecific": true,
+      "category": "costs"
+    },
+    {
+      "id": "amc",
+      "name": "Annual Maintenance Cost",
+      "description": "AMC starting from Year 2",
+      "formula": "year_number >= 2 ? 90000 : 0",
+      "type": "conditional",
+      "dependencies": ["year_number"],
+      "yearSpecific": true,
+      "category": "costs"
+    },
+    {
+      "id": "net_benefit",
+      "name": "Net Annual Benefit",
+      "description": "Annual benefit after costs",
+      "formula": "gross_savings - operating_costs - amc",
+      "type": "derived",
+      "dependencies": ["gross_savings", "operating_costs", "amc"],
+      "yearSpecific": true,
+      "category": "final"
+    }
+  ],
+  "assumptions": {
+    "years": 5,
+    "yearlyData": [
+      {
+        "year": 1,
+        "adoption_rate": 0.50,
+        "ai_accuracy": 0.95,
+        "human_review_time_minutes": 2,
+        "compliance_risk_reduction": 0.70,
+        "description": "Initial deployment, early adopters"
+      },
+      {
+        "year": 2,
+        "adoption_rate": 0.80,
+        "ai_accuracy": 0.97,
+        "human_review_time_minutes": 1.5,
+        "compliance_risk_reduction": 0.85,
+        "description": "Mainstream adoption, system learning"
+      },
+      {
+        "year": 3,
+        "adoption_rate": 0.95,
+        "ai_accuracy": 0.98,
+        "human_review_time_minutes": 1.0,
+        "compliance_risk_reduction": 0.95,
+        "staff_redeployment_value_per_fte": 25000,
+        "description": "Enterprise-wide, mature system"
+      },
+      {
+        "year": 4,
+        "adoption_rate": 0.95,
+        "ai_accuracy": 0.98,
+        "human_review_time_minutes": 1.0,
+        "compliance_risk_reduction": 0.95,
+        "description": "Steady state operations"
+      },
+      {
+        "year": 5,
+        "adoption_rate": 0.95,
+        "ai_accuracy": 0.98,
+        "human_review_time_minutes": 1.0,
+        "compliance_risk_reduction": 0.95,
+        "description": "Mature stable operations"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "realistic",
+      "name": "Realistic",
+      "description": "Most likely outcome",
+      "overrides": {}
+    },
+    {
+      "id": "conservative",
+      "name": "Conservative",
+      "description": "Lower adoption, higher costs",
+      "overrides": {
+        "annual_growth_rate": 5,
+        "cost_per_fax_op": 1.2,
+        "ai_accuracy": 0.92
+      }
+    },
+    {
+      "id": "optimistic",
+      "name": "Optimistic",
+      "description": "Faster adoption, lower costs",
+      "overrides": {
+        "annual_growth_rate": 20,
+        "cost_per_fax_op": 0.60,
+        "ai_accuracy": 0.99
+      }
+    }
+  ],
+  "validation": {
+    "schema": "v1.0",
+    "requiredFields": ["monthly_fax_volume", "annual_salary_per_staff", "processing_time_minutes", "error_rate"],
+    "validationRules": [
+      {
+        "field": "monthly_fax_volume",
+        "rule": "min",
+        "value": 100,
+        "message": "Monthly volume must be at least 100 faxes"
+      },
+      {
+        "field": "annual_salary_per_staff",
+        "rule": "min",
+        "value": 25000,
+        "message": "Annual salary must be at least $25,000"
+      },
+      {
+        "field": "processing_time_minutes",
+        "rule": "max",
+        "value": 30,
+        "message": "Processing time cannot exceed 30 minutes"
+      }
+    ]
+  },
+  "constants": {
+    "hours_per_fte": 2080,
+    "months_per_year": 12,
+    "amc_amount": 90000,
+    "amc_start_year": 2
+  }
+}

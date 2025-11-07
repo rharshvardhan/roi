@@ -1,0 +1,565 @@
+{
+  "calculator_config": {
+    "version": "1.0",
+    "use_case": "healthcare_fax_to_ehr",
+    "currency": "USD",
+    "calculation_period_years": 3
+  },
+  
+  "constants": {
+    "hours_per_year": 2080,
+    "months_per_year": 12,
+    "seconds_to_hours": 3600,
+    "minutes_to_hours": 60
+  },
+
+  "salary_and_staffing_config": {
+    "default_annual_salary_per_staff": 10000,
+    "salary_min": 25000,
+    "salary_max": 150000,
+    "default_number_of_fte": 4,
+    "min_fte": 1,
+    "max_fte": 100
+  },
+
+  "development_resource_config": {
+    "default_monthly_cost_per_resource": 12000,
+    "cost_per_resource_min": 5000,
+    "cost_per_resource_max": 25000,
+    "default_team_size": 5,
+    "team_size_min": 2,
+    "team_size_max": 15,
+    "default_development_months": 6,
+    "development_months_min": 3,
+    "development_months_max": 18
+  },
+
+  "infrastructure_costs_config": {
+    "training_data_cost": {
+      "label": "Training Data & Dataset Acquisition",
+      "default": 80000,
+      "min": 20000,
+      "max": 500000,
+      "description": "Cost for acquiring, preparing, and validating training datasets"
+    },
+    "infrastructure_training_cost": {
+      "label": "Infrastructure & Cloud Setup",
+      "default": 25000,
+      "min": 10000,
+      "max": 200000,
+      "description": "Server infrastructure, cloud services, and training environment setup"
+    },
+    "tools_licenses_cost": {
+      "label": "Software Tools & Licenses",
+      "default": 15000,
+      "min": 5000,
+      "max": 100000,
+      "description": "Development tools, ML frameworks, and software licenses"
+    }
+  },
+
+  "operational_cost_breakdown": {
+    "description": "Editable cost components for AI operational expenses per fax",
+    "components": [
+      {
+        "label": "OCR Processing",
+        "id": "ocr_processing",
+        "default": 0.30,
+        "min": 0.05,
+        "max": 1.00,
+        "unit": "$/fax",
+        "description": "Optical Character Recognition for document scanning"
+      },
+      {
+        "label": "NLP Analysis",
+        "id": "nlp_analysis",
+        "default": 0.25,
+        "min": 0.05,
+        "max": 0.75,
+        "unit": "$/fax",
+        "description": "Natural Language Processing for text extraction and classification"
+      },
+      {
+        "label": "FHIR API Calls",
+        "id": "fhir_api_calls",
+        "default": 0.05,
+        "min": 0.01,
+        "max": 0.25,
+        "unit": "$/fax",
+        "description": "Healthcare data integration via FHIR standards"
+      },
+      {
+        "label": "Data Storage",
+        "id": "data_storage",
+        "default": 0.05,
+        "min": 0.01,
+        "max": 0.20,
+        "unit": "$/fax",
+        "description": "Database and data retention storage"
+      },
+      {
+        "label": "Infrastructure",
+        "id": "infrastructure",
+        "default": 0.10,
+        "min": 0.02,
+        "max": 0.30,
+        "unit": "$/fax",
+        "description": "Compute resources and system infrastructure"
+      },
+      {
+        "label": "Monitoring",
+        "id": "monitoring",
+        "default": 0.05,
+        "min": 0.01,
+        "max": 0.15,
+        "unit": "$/fax",
+        "description": "System monitoring, logging, and analytics"
+      }
+    ],
+    "total_default": 0.80,
+    "note": "Sum of all components should equal cost_per_fax in AI solution inputs"
+  },
+
+  "fixed_operational_costs_config": {
+    "annual_fixed_costs": {
+      "default": 120000,
+      "min": 50000,
+      "max": 500000,
+      "description": "Annual operational costs: support staff, monitoring, maintenance, upgrades"
+    }
+  },
+  
+  "ai_performance_assumptions": {
+    "year_1": {
+      "adoption_rate": 0.50,
+      "ai_accuracy": 0.95,
+      "human_review_time_minutes": 2,
+      "compliance_risk_reduction": 0.70
+    },
+    "year_2": {
+      "adoption_rate": 0.80,
+      "ai_accuracy": 0.97,
+      "human_review_time_minutes": 1.5,
+      "compliance_risk_reduction": 0.85
+    },
+    "year_3": {
+      "adoption_rate": 0.95,
+      "ai_accuracy": 0.98,
+      "human_review_time_minutes": 1.0,
+      "compliance_risk_reduction": 0.95,
+      "staff_redeployment_value_per_fte": 25000
+    }
+  },
+  
+  "calculation_steps": {
+    "step_1_current_state": {
+      "description": "Calculate baseline costs without AI",
+      "formulas": {
+        "annual_fax_volume": {
+          "formula": "monthly_fax_volume * 12",
+          "dependencies": ["monthly_fax_volume"]
+        },
+        "annual_labor_cost": {
+          "formula": "number_of_staff * annual_salary_per_staff",
+          "dependencies": ["number_of_staff", "annual_salary_per_staff"],
+          "config_source": "salary_and_staffing_config.default_annual_salary_per_staff for defaults"
+        },
+        "annual_processing_hours": {
+          "formula": "(annual_fax_volume * processing_time_minutes) / 60",
+          "dependencies": ["annual_fax_volume", "processing_time_minutes"]
+        },
+        "annual_error_cost": {
+          "formula": "annual_fax_volume * (error_rate / 100) * cost_per_error",
+          "dependencies": ["annual_fax_volume", "error_rate", "cost_per_error"]
+        },
+        "total_current_annual_cost": {
+          "formula": "annual_labor_cost + annual_error_cost + compliance_risk_annual",
+          "dependencies": ["annual_labor_cost", "annual_error_cost", "compliance_risk_annual"]
+        },
+        "cost_per_fax_current": {
+          "formula": "total_current_annual_cost / annual_fax_volume",
+          "dependencies": ["total_current_annual_cost", "annual_fax_volume"]
+        }
+      }
+    },
+    
+    "step_2_development_costs": {
+      "description": "Calculate one-time AI development investment",
+      "config_defaults": "development_resource_config for team_size, monthly_cost_per_resource, development_months; infrastructure_costs_config for training/infra/tools",
+      "formulas": {
+        "total_development_labor": {
+          "formula": "team_size * monthly_cost_per_resource * development_months",
+          "dependencies": ["team_size", "monthly_cost_per_resource", "development_months"],
+          "config_source": "development_resource_config"
+        },
+        "total_infrastructure": {
+          "formula": "training_data_cost + infrastructure_training_cost + tools_licenses_cost",
+          "dependencies": ["training_data_cost", "infrastructure_training_cost", "tools_licenses_cost"],
+          "config_source": "infrastructure_costs_config"
+        },
+        "total_cost_breakdown": {
+          "formula": "ocr_processing + nlp_analysis + fhir_api_calls + data_storage + infrastructure + monitoring",
+          "dependencies": ["ocr_processing", "nlp_analysis", "fhir_api_calls", "data_storage", "infrastructure", "monitoring"],
+          "config_source": "operational_cost_breakdown.components",
+          "note": "Sum of all cost components; user can edit individual components"
+        },
+        "total_initial_investment": {
+          "formula": "total_development_labor + total_infrastructure",
+          "dependencies": ["total_development_labor", "total_infrastructure"]
+        }
+      }
+    },
+    
+    "step_3_year_calculations": {
+      "description": "Calculate savings and costs for each year",
+      "applies_to": ["year_1", "year_2", "year_3"],
+      "formulas": {
+        "annual_volume": {
+          "formula": "annual_fax_volume * Math.pow(1 + (annual_growth_rate / 100), year_index)",
+          "dependencies": ["annual_fax_volume", "annual_growth_rate", "year_index"],
+          "note": "year_index is 0 for year_1, 1 for year_2, 2 for year_3"
+        },
+        "faxes_processed_by_ai": {
+          "formula": "annual_volume * adoption_rate",
+          "dependencies": ["annual_volume", "adoption_rate"]
+        },
+        "faxes_needing_review": {
+          "formula": "faxes_processed_by_ai * (1 - ai_accuracy)",
+          "dependencies": ["faxes_processed_by_ai", "ai_accuracy"]
+        },
+        "human_review_hours": {
+          "formula": "(faxes_needing_review * human_review_time_minutes) / 60",
+          "dependencies": ["faxes_needing_review", "human_review_time_minutes"]
+        },
+        "time_automated_hours": {
+          "formula": "(faxes_processed_by_ai * processing_time_minutes) / 60",
+          "dependencies": ["faxes_processed_by_ai", "processing_time_minutes"]
+        },
+        "net_time_saved_hours": {
+          "formula": "time_automated_hours - human_review_hours",
+          "dependencies": ["time_automated_hours", "human_review_hours"]
+        },
+        "fte_freed": {
+          "formula": "net_time_saved_hours / 2080",
+          "dependencies": ["net_time_saved_hours"]
+        },
+        "labor_savings": {
+          "formula": "fte_freed * annual_salary_per_staff",
+          "dependencies": ["fte_freed", "annual_salary_per_staff"]
+        },
+        "errors_eliminated": {
+          "formula": "(faxes_processed_by_ai * (error_rate / 100)) - faxes_needing_review",
+          "dependencies": ["faxes_processed_by_ai", "error_rate", "faxes_needing_review"]
+        },
+        "error_savings": {
+          "formula": "errors_eliminated * cost_per_error",
+          "dependencies": ["errors_eliminated", "cost_per_error"]
+        },
+        "compliance_savings": {
+          "formula": "compliance_risk_annual * compliance_risk_reduction",
+          "dependencies": ["compliance_risk_annual", "compliance_risk_reduction"]
+        },
+        "backlog_savings": {
+          "formula": "(backlog_hours_weekly * 52 * (annual_salary_per_staff / 2080)) * adoption_rate",
+          "dependencies": ["backlog_hours_weekly", "annual_salary_per_staff", "adoption_rate"]
+        },
+        "staff_redeployment_value": {
+          "formula": "year === 3 ? (fte_freed * 25000) : 0",
+          "dependencies": ["fte_freed", "year"],
+          "note": "Only applies to year 3"
+        },
+        "total_savings": {
+          "formula": "labor_savings + error_savings + compliance_savings + backlog_savings + staff_redeployment_value",
+          "dependencies": ["labor_savings", "error_savings", "compliance_savings", "backlog_savings", "staff_redeployment_value"]
+        },
+        "ai_cost_to_customer": {
+          "formula": "faxes_processed_by_ai * price_per_fax",
+          "dependencies": ["faxes_processed_by_ai", "price_per_fax"]
+        },
+        "net_savings_customer": {
+          "formula": "total_savings - ai_cost_to_customer",
+          "dependencies": ["total_savings", "ai_cost_to_customer"]
+        },
+        "customer_roi_percent": {
+          "formula": "(net_savings_customer / ai_cost_to_customer) * 100",
+          "dependencies": ["net_savings_customer", "ai_cost_to_customer"]
+        }
+      }
+    },
+    
+    "step_4_provider_calculations": {
+      "description": "Calculate provider revenue and costs per year",
+      "applies_to": ["year_1", "year_2", "year_3"],
+      "formulas": {
+        "variable_cost": {
+          "formula": "faxes_processed_by_ai * cost_per_fax",
+          "dependencies": ["faxes_processed_by_ai", "cost_per_fax"]
+        },
+        "revenue": {
+          "formula": "faxes_processed_by_ai * price_per_fax",
+          "dependencies": ["faxes_processed_by_ai", "price_per_fax"]
+        },
+        "gross_profit": {
+          "formula": "revenue - variable_cost - annual_fixed_costs",
+          "dependencies": ["revenue", "variable_cost", "annual_fixed_costs"]
+        },
+        "margin_per_fax": {
+          "formula": "price_per_fax - cost_per_fax",
+          "dependencies": ["price_per_fax", "cost_per_fax"]
+        },
+        "gross_margin_percent": {
+          "formula": "((revenue - variable_cost) / revenue) * 100",
+          "dependencies": ["revenue", "variable_cost"]
+        }
+      }
+    },
+    
+    "step_5_summary": {
+      "description": "Calculate 3-year totals and ROI",
+      "customer_summary": {
+        "total_ai_investment_3yr": {
+          "formula": "year_1.ai_cost_to_customer + year_2.ai_cost_to_customer + year_3.ai_cost_to_customer",
+          "dependencies": ["year_1", "year_2", "year_3"]
+        },
+        "total_savings_3yr": {
+          "formula": "year_1.total_savings + year_2.total_savings + year_3.total_savings",
+          "dependencies": ["year_1", "year_2", "year_3"]
+        },
+        "net_benefit_3yr": {
+          "formula": "total_savings_3yr - total_ai_investment_3yr",
+          "dependencies": ["total_savings_3yr", "total_ai_investment_3yr"]
+        },
+        "roi_3yr_percent": {
+          "formula": "(net_benefit_3yr / total_ai_investment_3yr) * 100",
+          "dependencies": ["net_benefit_3yr", "total_ai_investment_3yr"]
+        },
+        "payback_period_months": {
+          "formula": "(year_1.ai_cost_to_customer / (year_1.total_savings / 12))",
+          "dependencies": ["year_1"],
+          "note": "Assumes year 1 monthly savings rate"
+        },
+        "fte_freed_final": {
+          "formula": "year_3.fte_freed",
+          "dependencies": ["year_3"]
+        },
+        "processing_time_improvement_percent": {
+          "formula": "((processing_time_minutes * 60 - 30) / (processing_time_minutes * 60)) * 100",
+          "dependencies": ["processing_time_minutes"],
+          "note": "Assumes AI processes in 30 seconds"
+        },
+        "error_rate_improvement_percent": {
+          "formula": "(((error_rate / 100) - (1 - year_3.ai_accuracy)) / (error_rate / 100)) * 100",
+          "dependencies": ["error_rate", "year_3"]
+        }
+      },
+      "provider_summary": {
+        "total_revenue_3yr": {
+          "formula": "year_1.revenue + year_2.revenue + year_3.revenue",
+          "dependencies": ["year_1", "year_2", "year_3"]
+        },
+        "total_variable_costs_3yr": {
+          "formula": "year_1.variable_cost + year_2.variable_cost + year_3.variable_cost",
+          "dependencies": ["year_1", "year_2", "year_3"]
+        },
+        "total_fixed_costs_3yr": {
+          "formula": "annual_fixed_costs * 3",
+          "dependencies": ["annual_fixed_costs"]
+        },
+        "total_operational_costs_3yr": {
+          "formula": "total_variable_costs_3yr + total_fixed_costs_3yr",
+          "dependencies": ["total_variable_costs_3yr", "total_fixed_costs_3yr"]
+        },
+        "gross_profit_3yr": {
+          "formula": "total_revenue_3yr - total_operational_costs_3yr",
+          "dependencies": ["total_revenue_3yr", "total_operational_costs_3yr"]
+        },
+        "net_profit_3yr": {
+          "formula": "gross_profit_3yr - total_initial_investment",
+          "dependencies": ["gross_profit_3yr", "total_initial_investment"]
+        },
+        "provider_roi_percent": {
+          "formula": "(net_profit_3yr / total_initial_investment) * 100",
+          "dependencies": ["net_profit_3yr", "total_initial_investment"]
+        },
+        "break_even_month": {
+          "formula": "total_initial_investment / (year_1.gross_profit / 12)",
+          "dependencies": ["total_initial_investment", "year_1"],
+          "note": "Months to recover development investment"
+        },
+        "gross_margin_year_3": {
+          "formula": "year_3.gross_margin_percent",
+          "dependencies": ["year_3"]
+        }
+      }
+    }
+  },
+  
+  "display_metrics": {
+    "customer_dashboard": {
+      "hero_metrics": [
+        {
+          "label": "Total 3-Year Savings",
+          "value": "net_benefit_3yr",
+          "format": "currency",
+          "icon": "💰",
+          "color": "emerald"
+        },
+        {
+          "label": "ROI",
+          "value": "roi_3yr_percent",
+          "format": "percentage",
+          "icon": "📈",
+          "color": "blue"
+        },
+        {
+          "label": "Payback Period",
+          "value": "payback_period_months",
+          "format": "months",
+          "icon": "⏱️",
+          "color": "purple"
+        },
+        {
+          "label": "Staff Freed by Year 3",
+          "value": "fte_freed_final",
+          "format": "decimal",
+          "suffix": "FTE",
+          "icon": "👥",
+          "color": "indigo"
+        }
+      ],
+      "improvement_metrics": [
+        {
+          "label": "Processing Speed",
+          "before": "processing_time_minutes min",
+          "after": "30 sec",
+          "improvement": "processing_time_improvement_percent",
+          "icon": "⚡"
+        },
+        {
+          "label": "Error Rate",
+          "before": "error_rate %",
+          "after": "0.2%",
+          "improvement": "error_rate_improvement_percent",
+          "icon": "✅"
+        }
+      ]
+    },
+    "comparison_table": {
+      "headers": ["Metric", "Current", "Year 1", "Year 2", "Year 3", "Total"],
+      "rows": [
+        {
+          "metric": "Fax Volume",
+          "current": "annual_fax_volume",
+          "year_1": "year_1.annual_volume",
+          "year_2": "year_2.annual_volume",
+          "year_3": "year_3.annual_volume",
+          "total": "sum"
+        },
+        {
+          "metric": "Labor Cost",
+          "current": "annual_labor_cost",
+          "year_1": "annual_labor_cost - year_1.labor_savings",
+          "year_2": "annual_labor_cost - year_2.labor_savings",
+          "year_3": "annual_labor_cost - year_3.labor_savings",
+          "total": "sum",
+          "format": "currency"
+        },
+        {
+          "metric": "AI Cost",
+          "current": 0,
+          "year_1": "year_1.ai_cost_to_customer",
+          "year_2": "year_2.ai_cost_to_customer",
+          "year_3": "year_3.ai_cost_to_customer",
+          "total": "sum",
+          "format": "currency"
+        },
+        {
+          "metric": "Error Cost",
+          "current": "annual_error_cost",
+          "year_1": "annual_error_cost - year_1.error_savings",
+          "year_2": "annual_error_cost - year_2.error_savings",
+          "year_3": "annual_error_cost - year_3.error_savings",
+          "total": "sum",
+          "format": "currency"
+        },
+        {
+          "metric": "FTE Freed",
+          "current": 0,
+          "year_1": "year_1.fte_freed",
+          "year_2": "year_2.fte_freed",
+          "year_3": "year_3.fte_freed",
+          "total": "year_3",
+          "format": "decimal"
+        },
+        {
+          "metric": "Net Savings",
+          "current": 0,
+          "year_1": "year_1.net_savings_customer",
+          "year_2": "year_2.net_savings_customer",
+          "year_3": "year_3.net_savings_customer",
+          "total": "sum",
+          "format": "currency",
+          "highlight": true
+        }
+      ]
+    },
+    "provider_dashboard": {
+      "metrics": [
+        {
+          "label": "Total 3-Year Revenue",
+          "value": "total_revenue_3yr",
+          "format": "currency"
+        },
+        {
+          "label": "Net Profit (After Dev Costs)",
+          "value": "net_profit_3yr",
+          "format": "currency"
+        },
+        {
+          "label": "Provider ROI",
+          "value": "provider_roi_percent",
+          "format": "percentage"
+        },
+        {
+          "label": "Break-even Period",
+          "value": "break_even_month",
+          "format": "months"
+        },
+        {
+          "label": "Gross Margin (Year 3)",
+          "value": "gross_margin_year_3",
+          "format": "percentage"
+        }
+      ]
+    }
+  },
+  
+  "chart_configs": {
+    "savings_waterfall": {
+      "type": "waterfall",
+      "title": "Year 1 Savings Breakdown",
+      "data": [
+        {"label": "Current Cost", "value": "total_current_annual_cost", "type": "total"},
+        {"label": "Labor Savings", "value": "-year_1.labor_savings", "type": "decrease"},
+        {"label": "Error Savings", "value": "-year_1.error_savings", "type": "decrease"},
+        {"label": "Compliance Savings", "value": "-year_1.compliance_savings", "type": "decrease"},
+        {"label": "AI Cost", "value": "+year_1.ai_cost_to_customer", "type": "increase"},
+        {"label": "Net Cost", "value": "total_current_annual_cost - year_1.net_savings_customer", "type": "total"}
+      ]
+    },
+    "roi_trend": {
+      "type": "line",
+      "title": "ROI by Year",
+      "x_axis": ["Year 1", "Year 2", "Year 3"],
+      "y_axis": ["year_1.customer_roi_percent", "year_2.customer_roi_percent", "year_3.customer_roi_percent"]
+    },
+    "cost_comparison_bars": {
+      "type": "horizontal_bar",
+      "title": "Cost per Fax Comparison",
+      "bars": [
+        {"label": "Current Manual", "value": "cost_per_fax_current", "color": "red"},
+        {"label": "With AI", "value": "price_per_fax", "color": "green"}
+      ]
+    }
+  }
+}
